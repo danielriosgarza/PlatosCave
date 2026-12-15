@@ -52,7 +52,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
@@ -67,8 +67,8 @@ jobs:
         if: steps.release.outputs.publish == 'true'
         run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
       # The images first, from the revision as it is, before the manifests are stamped.
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/build-push-action@v6
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
         with:
           context: .
           file: infra/docker/server.Dockerfile
@@ -78,7 +78,7 @@ jobs:
           outputs: type=docker,dest=${{ runner.temp }}/handover/images/parallax-server.tar
           cache-from: type=gha,scope=server
           cache-to: type=gha,mode=max,scope=server
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           file: infra/docker/runner.Dockerfile
@@ -113,7 +113,7 @@ jobs:
           pnpm exec tsx packages/cli/scripts/release.ts manifest "$RUNNER_TEMP/handover"
           cat "$RUNNER_TEMP/handover/release.json"
       # Handed over on every run, so that a dry run checks what publish would push.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: parallax-${{ steps.release.outputs.version }}
           path: ${{ runner.temp }}/handover/
@@ -141,7 +141,7 @@ jobs:
         env:
           NPM_TOKEN_SET: ${{ secrets.NPM_TOKEN != '' }}
         run: test "$NPM_TOKEN_SET" = true
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: parallax-${{ needs.build.outputs.version }}
       - name: Check what build handed over against the release manifest
@@ -222,7 +222,7 @@ jobs:
           done
       # Also when a step failed: the digests of the images pushed so far are recorded nowhere else.
       # One name per attempt, so a re-run neither fails on the first attempt's name nor replaces it.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: parallax-release-${{ needs.build.outputs.version }}-${{ github.run_attempt }}

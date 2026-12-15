@@ -97,7 +97,7 @@ jobs:
       CONNECTOR_E2E: '1'
     steps:
       - uses: actions/checkout@v5
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
@@ -128,7 +128,7 @@ jobs:
         working-directory: connector
         run: go test -tags fixture -count=1 ./internal/fixture/
       - run: pnpm build
-      - uses: actions/cache@v4
+      - uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
           key: playwright-1.56.1
@@ -139,7 +139,7 @@ jobs:
       - name: Fixture logs
         if: failure()
         run: docker compose -f infra/compose.yml --profile connector logs --no-color
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: failure()
         with:
           name: connector-e2e-report

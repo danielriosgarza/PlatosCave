@@ -34,8 +34,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/build-push-action@v6
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
         with:
           context: .
           file: infra/docker/server.Dockerfile
@@ -45,14 +45,14 @@ jobs:
           tags: ghcr.io/danielriosgarza/parallax-server:0.0.0
           cache-from: type=gha,scope=server
           cache-to: type=gha,mode=max,scope=server
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           file: infra/docker/runner.Dockerfile
           push: false
           cache-from: type=gha,scope=runner
           cache-to: type=gha,mode=max,scope=runner
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version

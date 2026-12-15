@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
@@ -98,7 +98,7 @@ jobs:
           test "$(label org.parallax.runtime)" = r-4.6
           test "$(label org.parallax.harness)" = "$(sed -n 's/^HARNESS_VERSION = "\([0-9]*\)"$/\1/p' runner/harness/run.py)"
           test "$(label org.parallax.content-hash)" = "$(bash scripts/runner-image.sh hash r)"
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
@@ -128,7 +128,7 @@ jobs:
       DATABASE_URL: postgres://parallax:parallax@127.0.0.1:54329/parallax
     steps:
       - uses: actions/checkout@v5
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
@@ -160,21 +160,21 @@ jobs:
           --health-retries 10
     steps:
       - uses: actions/checkout@v5
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - uses: actions/cache@v4
+      - uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
           key: playwright-1.56.1
       - run: pnpm exec playwright install --with-deps chromium
         working-directory: e2e
       - run: pnpm test:e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: failure()
         with:
           name: playwright-report

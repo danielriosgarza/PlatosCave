@@ -97,7 +97,7 @@ jobs:
           sha256sum --check --strict SHA256SUMS
           test "$(wc -l < SHA256SUMS)" -eq 5
           cat SHA256SUMS
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: parallax-connector-${{ steps.version.outputs.version }}
           path: connector/dist/*
@@ -112,7 +112,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: parallax-connector-${{ needs.build.outputs.version }}
           path: dist
