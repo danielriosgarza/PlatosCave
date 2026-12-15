@@ -55,7 +55,13 @@ func TestA57_OpenAsksInTheTerminal(t *testing.T) {
 	go func() { done <- Main(ctx, []string{"open", "--workspace", ws}, h.env) }()
 	waitFor(t, "the service", func() bool { return openLine.MatchString(out.String()) })
 	port := openLine.FindStringSubmatch(out.String())[1]
-	if !strings.Contains(out.String(), "Each notebook gets a folder in "+ws) {
+	// open names the folder by its real path, which is not the one given where the temporary
+	// directory is behind a link (macOS) or a short name (Windows).
+	real, err := filepath.EvalSymlinks(ws)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out.String(), "Each notebook gets a folder in "+real+".\n") {
 		t.Errorf("the workspace is not named:\n%s", out)
 	}
 

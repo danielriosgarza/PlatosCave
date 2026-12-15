@@ -26,7 +26,7 @@ jobs:
       CONNECTOR_E2E: '1'
     steps:
       - uses: actions/checkout@v5
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v5
       - uses: actions/setup-node@v5
         with:
           node-version-file: .node-version
@@ -49,14 +49,14 @@ jobs:
           go build -o "$PWD/.local/connector-e2e/parallax-connector" ./cmd/parallax-connector
           echo "CONNECTOR_BIN=$PWD/.local/connector-e2e/parallax-connector" >> "$GITHUB_ENV"
         working-directory: connector
-      - uses: actions/cache@v4
+      - uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
           key: playwright-1.56.1
       - run: pnpm exec playwright install --with-deps chromium
         working-directory: e2e
       - run: pnpm --filter @parallax/e2e exec playwright test --config playwright.open.config.ts
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: failure()
         with:
           name: open-site-report
